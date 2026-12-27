@@ -1,0 +1,159 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>كمامة أوكسجين പഠനമുറി</title>
+<meta name="claude:search" content="Study page for a class 10 Arabic lesson about a grandmother's 1969 diary and a dream of a polluted future. Slide a time machine between the two villages, read the lesson, play card, matching, sentence-building and quiz games, and write a statement. Malayalam meanings.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap">
+<style>
+/* layout: TV studio header, tab strip, one activity at a time */
+:root{--bg:#eef3fa;--card:#fff;--fg:#16243f;--mut:#5a6785;--studio:#102a54;--on:#fff;--acc:#c77d17;--ok:#1e7a38;--okbg:#e2f5e2;--no:#b3261e;--nobg:#fde7e5;--line:#cbd6ea}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1528;--card:#15213c;--fg:#eaf0ff;--mut:#a9b5d1;--studio:#1d3a6e;--on:#fff;--acc:#f0a83c;--ok:#7ddc92;--okbg:#173a25;--no:#ff9a92;--nobg:#46201f;--line:#2d3e63;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1528;--card:#15213c;--fg:#eaf0ff;--mut:#a9b5d1;--studio:#1d3a6e;--on:#fff;--acc:#f0a83c;--ok:#7ddc92;--okbg:#173a25;--no:#ff9a92;--nobg:#46201f;--line:#2d3e63;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding-inline:16px;padding-block:14px}
+header{background:var(--studio);color:var(--on);border-radius:16px;padding:12px;text-align:center}
+h1{margin:0;font-size:34px}
+.ar{font-family:"Traditional Arabic","Amiri",serif;direction:rtl;unicode-bidi:isolate;font-size:1.6em;line-height:1.7;font-weight:700}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+button{font:inherit;color:var(--fg);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 14px;cursor:pointer}
+button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--acc)}
+nav button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#111}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.grid button{min-height:88px;min-width:0}
+.ok{background:var(--okbg)!important;border-color:var(--ok)!important}
+.no{background:var(--nobg)!important;border-color:var(--no)!important}
+.mut{color:var(--mut);font-size:14px}
+.c{text-align:center}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+textarea,select{font:inherit;width:100%;box-sizing:border-box;background:var(--card);color:var(--fg);border:2px solid var(--line);border-radius:12px;padding:8px}
+.tv{border:8px solid #111;border-radius:16px;overflow:hidden;text-align:center;background:#fff200;color:#111}
+.tv .top{background:#c4161c;color:#fff;padding:4px}
+.tv .bot{background:#102a54;color:#fff;font-size:13px;padding:4px}
+.tv .ar{padding:14px;overflow-wrap:anywhere}
+.scene{display:block;width:100%;height:auto;border-radius:16px}input[type=range]{width:100%;accent-color:var(--acc)}.line{min-height:64px;border:2px dashed var(--line);border-radius:14px;display:flex;flex-wrap:wrap;gap:6px;padding:8px;direction:rtl;margin-bottom:8px}
+</style>
+<main><header><h1 class="ar">كِمَامَةُ أُوكْسِجِين</h1><div>പഠനമുറി · പത്താം ക്ലാസ് അറബി · ഓക്സിജൻ മാസ്ക്</div></header><nav id="nav"></nav><div id="app"></div></main>
+<script>
+const lerp=(a,b,k)=>a+(b-a)*k, cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), ease=x=>{x=cl(x);return x*x*(3-2*x)};
+const mix=(a,b,k)=>'#'+[1,3,5].map(i=>Math.round(lerp(parseInt(a.substr(i,2),16),parseInt(b.substr(i,2),16),k)).toString(16).padStart(2,'0')).join('');
+const rect=(x,y,w,h,f,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${e}/>`;
+const circ=(x,y,r,f,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`;
+const path=(d,f,e='')=>`<path d="${d}" fill="${f}" ${e}/>`;
+const line=(d,c,w,e='')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round" ${e}/>`;
+const G=(x,y,s,inner)=>`<g transform="translate(${x},${y}) scale(${s})">${inner}</g>`;
+const sky=(a,b)=>`<defs><linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>`+rect(0,0,1280,720,'url(#s2)');
+/* family: o={f:woman, e:'sleep'|'fear'|'happy'|'cry'|'calm', arms:'up'|'down'|'hold'|'push'|'point'} ; feet at 0 */
+function P(x,y,s,o,t=0){
+ const c=o.c||'#2e86ab',f=o.f,e=o.e||'calm',arms=o.arms||'down',sk='#d9a679';
+ let g='';
+ g+=line('M-12 -34V0M12 -34V0','#3a2b22',11);
+ g+=path(f?'M-20 -98L20 -98L34 -18L-34 -18Z':'M-25 -98L25 -98L21 -30L-21 -30Z',c);
+ const A={down:'M-20 -90L-34 -50M20 -90L34 -50',up:'M-20 -90L-42 -128M20 -90L42 -128',hold:'M-20 -88Q-30 -52 4 -60M20 -88Q34 -52 -4 -60',push:'M-10 -88L52 -84M16 -86L56 -72',point:'M-20 -90L-32 -52M20 -90L66 -112'}[arms];
+ g+=line(A,c,13);
+ if(f)g+=path('M-27 -122Q-30 -158 0 -158T27 -122L31 -84Q0 -98 -31 -84Z',o.h||'#7a3b6b');
+ g+=circ(0,-122,21,sk);
+ if(!f)g+=path('M-22 -126Q-20 -150 2 -146Q24 -148 22 -126Q8 -136 -22 -126Z','#2b1d12');
+ if(o.beard)g+=path('M-19 -116Q0 -84 19 -116Q0 -104 -19 -116Z','#2b1d12');
+ if(e==='sleep')g+=line('M-12 -124q5 4 10 0M3 -124q5 4 10 0','#2b1d12',2.5);
+ else{g+=circ(-7,-125,e==='fear'?4:2.8,'#2b1d12')+circ(8,-125,e==='fear'?4:2.8,'#2b1d12')}
+ if(e==='fear'||e==='cry')g+=line('M-13 -134l10 -4M4 -138l10 4','#2b1d12',2.5);
+ g+=e==='happy'?line('M-8 -112q8 8 16 0','#7a2a1a',3):e==='fear'?`<ellipse cx="1" cy="-109" rx="5" ry="6" fill="#7a2a1a"/>`:e==='cry'?line('M-7 -108q8 -8 15 0','#7a2a1a',3):line('M-5 -111h11','#7a2a1a',2.5);
+ if(e==='cry')for(let i=0;i<2;i++){const p=(t*1.3+i/2)%1;g+=circ(i?9:-8,-119+p*34,3.5,'#5ab8ff',`opacity="${1-p}"`)}
+ return G(x,y,s,g);
+}
+const DAD={c:'#f4f4f4',beard:1},MOM={f:1,c:'#b03060',h:'#6b2f58'},AI={f:1,c:'#e8663c',h:'#2e7d5b'},AD={f:1,c:'#8e5bd0',h:'#c0392b'},HA={c:'#2e86ab'};
+const house=(x,y,s,lit,roof='#a5432f')=>G(x,y,s,rect(0,0,120,90,'#e9c9a0')+path('M-14 2L60 -55L134 2Z',roof)+rect(48,40,26,50,'#6b4423')+rect(12,22,24,24,lit?'#ffe27a':'#2a3048')+rect(86,22,24,24,lit?'#ffe27a':'#2a3048'));
+const palm=(x,y,lean,t)=>{let o=line(`M${x} ${y}Q${x+lean*.3} ${y-80} ${x+lean} ${y-150}`,'#6b4a2b',14);for(let i=0;i<6;i++){const a=i*60+lean*.5+Math.sin(t*6+i)*(Math.abs(lean)/9);o+=`<ellipse transform="translate(${x+lean},${y-150}) rotate(${a})" cx="42" rx="46" ry="11" fill="#2f7a3a"/>`}return o};
+const rain=(t,n,slant,op=.7)=>{let o='';for(let i=0;i<n;i++){const x=(i*97+t*slant*6)%1400-60,y=(i*53+t*620)%430-20;o+=line(`M${x} ${y}l${slant*.28} 24`,'#cfe6ff',2.5,`opacity="${op}"`)}return o};
+const water=(y,t,c,op=1,x0=-40,x1=1320)=>{let p=`M${x0} 720V${y}`;for(let x=x0;x<=x1;x+=20)p+=`L${x} ${y+Math.sin(x/55+t*3)*7}`;return path(p+`L${x1} 720Z`,c,`opacity="${op}"`)};
+const bolt=(x,t,i)=>((t*1.1+i*.37)%1.6<.18)?path(`M${x} 0l-45 120h35l-40 120 95 -150h-38l40 -90Z`,'#fff6a0')+rect(0,0,1280,720,'#fff','opacity=".22"'):'';
+const clouds=(t,c,y=40)=>{let o='';for(let i=0;i<8;i++){const x=((i*200+t*30)%1600)-160;o+=`<g fill="${c}"><ellipse cx="${x}" cy="${y+i%3*16}" rx="120" ry="38"/><ellipse cx="${x+40}" cy="${y-20+i%3*16}" rx="70" ry="36"/></g>`}return o};
+/* room interior */
+const room=(wall,floor='#8a6445')=>rect(0,0,1280,720,wall)+rect(0,345,1280,375,floor);
+const win=(x,y,w,h,night,t,storm)=>rect(x,y,w,h,night?'#1b2448':'#9ed8ff')+(storm?`<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">`+Array.from({length:22},(_,i)=>line(`M${(i*47)%w} ${(i*31+t*400)%h}l-6 18`,'#cfe6ff',2)).join('')+'</svg>':'')+rect(x,y,w,h,'none','stroke="#6b4423" stroke-width="12"')+line(`M${x+w/2} ${y}v${h}M${x} ${y+h/2}h${w}`,'#6b4423',7);
+const door=(x,y,open)=>rect(x,y,150,260,'#3d2a1c')+rect(x+8,y+8,134-open*70,252,'#9a6b3f')+circ(x+126-open*70,y+135,9,'#ffd86b');
+const zz=(x,y,t)=>[0,1,2].map(k=>{const p=(t*.4+k/3)%1;return `<text x="${x+p*40}" y="${y-p*70}" font-size="${18+p*20}" font-weight="bold" fill="#fff" opacity="${1-p}">z</text>`}).join('');
+const bed=(x,y,who,t,awake)=>rect(x,y-70,16,90,'#5a3d28')+rect(x,y-20,220,26,'#7a4a2b')+rect(x+20,y-44,60,26,'#fff','rx="10"')+G(x+62,y+56,.8,'')+circ(x+55,y-52,22,'#d9a679')+path(`M${x+33} ${y-56}q22 -30 44 0Z`,who==='m'?'#6b2f58':'#2b1d12')+(awake?circ(x+49,y-52,3,'#222')+circ(x+63,y-52,3,'#222'):line(`M${x+44} ${y-52}q5 4 10 0M${x+60} ${y-52}q5 4 10 0`,'#222',2.5)+zz(x+90,y-70,t))+path(`M${x+75} ${y-42}Q${x+150} ${y-66} ${x+220} ${y-30}V${y}H${x+75}Z`,'#4f8fd0');
+const bag=(x,y,s)=>G(x,y,s,rect(-30,-30,60,48,'#d6336c','rx="10"')+line('M-14 -30q14 -26 28 0','#8a1c46',7)+rect(-18,-8,36,18,'#f783ac','rx="5"'));
+const book=(x,y,s)=>G(x,y,s,rect(-24,-30,48,62,'#2f9e8f','rx="4"')+rect(-14,-18,28,12,'#fff'));
+const therm=(x,y,c,h)=>rect(x-9,y-55,18,90,'#fff','rx="9" stroke="#555" stroke-width="3"')+rect(x-5,y+35-h,10,h,c)+circ(x,y+42,17,c);
+/* shared pictures (video + web page); top 394px of a 1280x720 frame */
+const GIRL={f:1,c:'#e8663c',h:'#2e7d5b'},GF={f:1,c:'#8e5bd0',h:'#c0392b'},GF2={f:1,c:'#2f9e8f',h:'#d6336c'},BOY={c:'#2e86ab'},BOY2={c:'#e8a33d'},MAN={c:'#f4f4f4',beard:1};
+const tree=(x,y,s,t=0)=>G(x,y,s,rect(-10,-80,20,80,'#6b4423')+G(Math.sin(t*1.6+x)*3,0,1,circ(0,-120,55,'#2f8f46')+circ(-40,-95,38,'#3da055')+circ(42,-95,40,'#278040')));
+const hut=(x,y,s,lit)=>G(x,y,s,rect(0,0,100,62,'#d9b98a')+path('M-20 8L50 -52L120 8Z','#a8742f')+rect(40,24,22,38,'#6b4423')+rect(10,18,18,18,lit?'#ffe27a':'#5a4a3a'));
+const bird2=(x,y,t,i,c='#2b2133')=>{const f=Math.sin(t*9+i)*9;return line(`M${x-14} ${y-f}Q${x-6} ${y-7} ${x} ${y}Q${x+6} ${y-7} ${x+14} ${y-f}`,c,3.5)};
+const goat=(x,y,s,t,i)=>G(x,y,s,line('M-22 8v22M18 8v22','#4a3527',7)+`<ellipse rx="34" ry="21" fill="#f5efe0"/>`+circ(32,-12+Math.sin(t*6+i)*2,14,'#8a6b52')+circ(37,-15,2.5,'#111'));
+function river(t,dusk,o={}){ /* the village of 1969 */
+ let s=sky(mix('#7ec8f0','#2a2358',dusk),mix('#ffe2b0','#e8825a',dusk))+circ(980,90+dusk*150,52,mix('#fff3a0','#ff9a3c',dusk));
+ s+=path('M0 250L170 130L330 240L520 110L700 240L900 150L1100 245L1280 170V720H0Z',mix('#8f9ac8','#4a3f70',dusk))+path('M0 265Q320 215 640 270T1280 250V720H0Z',mix('#6fa84f','#2f5138',dusk));
+ [[360,225,.9],[490,205,1.05],[640,228,.85]].forEach(h=>s+=hut(h[0],h[1],h[2],dusk>.6));
+ s+=path('M1280 270Q900 285 820 320T420 394L900 394Q980 345 1280 340Z',mix('#3fa9e0','#3d5b9a',dusk));
+ for(let i=0;i<14;i++){const p=((i/14)+t*.06)%1;s+=line(`M${1240-p*640} ${290+p*85+(i%3)*8}q12 -6 24 0t24 0`,'#fff',3,'opacity=".75"')}
+ s+=tree(110,385,1.35,t)+tree(1190,300,.9,t)+tree(270,290,.7,t);
+ return s;}
+const friends=t=>P(330,390,.85,{...GIRL,e:'happy'},t)+P(420,392,.8,{...GF,e:'happy'},t)+P(505,390,.83,{...GF2,e:'happy'},t);
+const stars=(t,k)=>Array.from({length:40},(_,i)=>circ((i*173)%1280,(i*37)%150,1.8,'#fff',`opacity="${k*Math.abs(Math.sin(t+i))}"`)).join('');
+const mask=(x,y,s)=>G(x,y,s,path('M-15 -119Q0 -126 15 -119L12 -101Q0 -95 -12 -101Z','#dff3ff','stroke="#4a90b8" stroke-width="2"')+line('M-15 -119L-21 -126M15 -119L21 -126','#4a90b8',2)+circ(0,-108,6,'#4a90b8'));
+const astro=(x,y,s,t,i)=>{const b=Math.sin(t*2+i)*5;return G(x,y+b,s,line('M-12 -34V0M12 -34V0','#cfd6e0',17)+rect(-38,-100,16,52,'#8a94a6','rx="6"')+path('M-28 -100L28 -100L24 -28L-24 -28Z','#e9edf3')+line('M-24 -90L-40 -48M24 -90L40 -48','#e9edf3',15)+circ(0,-124,34,'#e9edf3')+circ(0,-124,25,'#243a5e')+circ(-8,-126,3,'#fff')+circ(9,-126,3,'#fff')+path('M-18 -136q14 -12 30 -2','none','stroke="#8fd3ff" stroke-width="5"'))};
+function city(t){let s=sky('#5a4a3a','#e8b96a')+circ(700,120,55,'#fff0c0')+circ(1080,90,70,'#9aa6b8','opacity=".7"');
+ for(let i=0;i<14;i++){const h=150+(i*83)%200,x=i*96-20;s+=rect(x,330-h,80,h+70,i%2?'#3d3a44':'#55505a');for(let k=0;k<20;k++)s+=rect(x+10+(k%3)*24,345-h+Math.floor(k/3)*26,10,12,(k*7+i)%5?'#1f1d26':'#ffd98a')}
+ s+=rect(0,330,1280,390,'#222228');for(let i=0;i<9;i++)s+=rect(((i*160-t*60)%1440+1440)%1440-100,362,80,7,'#e8d46a');
+ for(let i=0;i<8;i++){const x=((i*210+t*18)%1500)-110;s+=`<ellipse cx="${x}" cy="${80+(i%4)*55}" rx="130" ry="30" fill="#6b5b48" opacity=".45"/>`}return s;}
+const room2=(wall)=>rect(0,0,1280,720,wall)+rect(0,345,1280,375,'#a0764e');
+const notebook=(x,y,s,open)=>G(x,y,s,open?path('M-60 -34Q-30 -46 0 -34Q30 -46 60 -34V30Q30 18 0 30Q-30 18 -60 30Z','#f3e2b8','stroke="#8a5a2b" stroke-width="3"')+line('M0 -34V30','#8a5a2b',2)+[0,1,2,3].map(i=>line(`M-48 ${-20+i*11}h36M12 ${-20+i*11}h36`,'#8a6a45',2)).join(''):rect(-38,-46,76,92,'#8a4b2a','rx="6"')+rect(-24,-28,48,20,'#f3e2b8')+line('M-28 -46v92','#5a2f18',4));
+const winF=(x,y,w,h,inner)=>`<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 1280 394" preserveAspectRatio="xMidYMid slice">${inner}</svg>`+rect(x,y,w,h,'none','stroke="#6b4423" stroke-width="16"')+line(`M${x+w/2} ${y}v${h}`,'#6b4423',9);
+const tag=s=>rect(500,14,280,52,'#f3e2b8','rx="12" stroke="#8a5a2b" stroke-width="3"')+`<text x="640" y="52" text-anchor="middle" font-size="36" font-family="TA,serif" font-weight="bold" fill="#5a2f18">${s}</text>`;
+const D69='٨ أُكْتُوبَر ١٩٦٩';
+const ART=[
+/*0 holiday, cleaning, finds the notebook*/(t,l)=>{let o=room2('#f0d9b5')+winF(90,55,300,190,river(t,0))+rect(880,120,300,240,'#8a5a34','rx="8"')+line('M890 200h280M890 280h280','#5a3d28',8);[0,1,2,3,4,5].forEach(i=>o+=rect(900+i*30,135,22,62,['#c0392b','#2e86ab','#2f9e8f','#e8a33d'][i%4]));const k=ease((l-6)/2);const sw=Math.sin(t*4)*35*(1-k);o+=P(600,388,1.75,{...GIRL,e:k>.5?'happy':'calm',arms:k>.5?'point':'push'},t)+line(`M690 ${240}L${740+sw} 385`,'#7a4a2b',9,`opacity="${1-k}"`)+path(`M${715+sw} 370h55l12 24h-80Z`,'#d9a441',`opacity="${1-k}"`);o+=notebook(lerp(1020,740,k),lerp(250,200,k),.9,0);if(k>.9)o+=[0,1,2,3,4].map(i=>circ(740+Math.cos(i*1.3+t*2)*75,200+Math.sin(i*1.3+t*2)*70,5,'#ffd43b')).join('');return o},
+/*1 grandmother's diary, opened carefully*/(t,l)=>{const k=ease((l-3)/2);let o=room2('#c9a97a')+winF(930,55,260,180,river(t,.2))+circ(640,200,240,'#fff3c4','opacity=".45"')+P(250,390,1.7,{...GIRL,e:'happy',arms:'point'},t)+notebook(640,210,lerp(1.6,3,k),k>.5);for(let i=0;i<14;i++){const p=(t*.25+i/14)%1;o+=circ(480+(i*47)%320,320-p*240,3,'#fff6c8',`opacity="${1-p}"`)}return o},
+/*2 evening with friends by the river*/(t,l)=>river(t,.3)+friends(t)+tag(D69),
+/*3 clear blue water, evening sun*/(t,l)=>{let o=river(t,.4);for(let i=0;i<24;i++)o+=circ(560+(i*89)%620,300+(i*31)%90,3,'#fff',`opacity="${Math.abs(Math.sin(t*3+i))}"`);for(let i=0;i<3;i++){const p=(t*.35+i/3)%1;o+=G(760+i*110,370-Math.sin(p*Math.PI)*60,.9,`<ellipse rx="24" ry="11" fill="#ff922b" transform="rotate(${p*120-60})"/>`)}return o+P(330,390,.9,{...GIRL,e:'happy',arms:'point'},t)+tag(D69)},
+/*4 children play, adults enjoy*/(t,l)=>{let o=river(t,.3);const bx=640+Math.sin(t*2)*130,by=260-Math.abs(Math.cos(t*2))*80;o+=P(480,388-Math.abs(Math.sin(t*5))*18,.95,{...BOY,e:'happy',arms:'up'},t)+P(800,388-Math.abs(Math.cos(t*5))*18,.95,{...BOY2,e:'happy',arms:'up'},t)+circ(bx,by,18,'#ff4d4d','stroke="#fff" stroke-width="3"')+P(990,392,1.25,{...MAN,e:'happy'},t)+P(1090,392,1.15,{...GF,e:'happy'},t);return o+tag(D69)},
+/*5 birds return, shepherds lead the flock*/(t,l)=>{let o=river(t,.6)+stars(t,.2);for(let i=0;i<12;i++){const p=((t*.07+i/12)%1);o+=bird2(1300-p*1150,70+(i*29)%90+p*60,t,i)}const off=(t*28)%200;for(let i=0;i<4;i++)o+=goat(330+i*95+off,372,.95,t,i);o+=P(250+off,388,1.2,{...MAN,e:'calm',arms:'point'},t)+rect(1000,300,150,90,'#8a5a34')+path('M985 305L1075 255L1165 305Z','#a8742f')+rect(1040,330,60,60,'#3d2a1c');return o+tag(D69)},
+/*6 home before dark*/(t,l)=>{const k=ease(l/9);let o=river(t,.6+.4*k)+stars(t,k)+circ(150,80,34,'#fff6cf',`opacity="${k}"`)+hut(930,280,1.7,1);o+=G(lerp(0,420,k),0,1,friends(t));return o+tag(D69)},
+/*7 closes the diary, looks outside*/(t,l)=>{const k=ease((l-4)/2);let o=room2('#8d7b72')+winF(560,35,620,300,city(t))+P(300,390,1.8,{...GIRL,e:k>.5?'fear':'calm',arms:k>.5?'up':'hold'},t)+notebook(330,lerp(260,330,k),1.2,l<3);if(k>.5)o+=`<g transform="translate(430,120) scale(${1+.18*Math.abs(Math.sin(t*6))})">`+path('M0 30C-60 -10 -30 -60 0 -25C30 -60 60 -10 0 30Z','#e03131')+'</g>';return o},
+/*8 black road where the river was*/(t,l)=>{const k=ease((l-2)/6);let o=city(t)+`<g opacity="${1-k}">`+river(t,.3)+'</g>';for(let i=0;i<3;i++){const x=((t*(130+i*40)+i*470)%1600)-160;o+=G(x,350+i*14,.9,rect(-55,-30,110,30,['#c0392b','#868e96','#1c4fb0'][i],'rx="8"')+rect(-28,-50,55,24,'#adb5bd','rx="8"')+circ(-30,4,12,'#111')+circ(30,4,12,'#111'),)+circ(x-75-((t*40)%30),345+i*14,14,'#888','opacity=".6"')}return o},
+/*9 towers instead of green trees*/(t,l)=>{let o=city(t);[120,330,900,1120].forEach((x,i)=>{const k=ease((l-1-i*.8)/3);o+=`<g opacity="${1-k}">`+tree(x,385,1.2,t)+'</g>'+rect(x-60,385-340*k,120,340*k,'#2b2933')+Array.from({length:18},(_,j)=>j<k*18?rect(x-45+(j%3)*36,355-Math.floor(j/3)*48,18,24,'#ffd98a'):'').join('')+rect(x-30,388,60,8,'#7a4a2b')});return o},
+/*10 no smiling faces, only masks*/(t,l)=>{let o=city(t);[[GF,1.7],[MAN,1.85],[BOY,1.35],[GF2,1.65]].forEach(([w,s],i)=>{const x=((i*330+t*30)%1400)-60;o+=P(x,392,s,{...w,e:'calm'},t)+mask(x,392,s)});return o},
+/*11 dressed like astronauts*/(t,l)=>{let o=city(t);for(let i=0;i<5;i++)o+=astro(150+i*245,390,1.35+(i%2)*.15,t,i);return o},
+/*12 wakes up: it was a dream*/(t,l)=>{const up=l>2.5;let o=room2('#bfe0f2')+winF(820,45,360,230,river(t,0))+rect(150,250,20,140,'#5a3d28')+rect(150,330,520,34,'#7a4a2b');if(!up)o+=circ(245,295,28,'#d9a679')+path('M215 290q30 -45 62 0Z','#2e7d5b')+line('M232 297q6 5 12 0M254 297q6 5 12 0','#222',3)+zz(300,260,t);else o+=P(330,420,1.75,{...GIRL,e:l<7?'fear':'happy',arms:'up'},t);o+=path('M270 318Q420 268 660 318V364H270Z','#4f8fd0');if(up&&l<6)o+=`<text x="520" y="170" font-size="90" font-weight="bold" fill="#e03131">!</text>`;return o}];
+
+const S=[["كَانَ ذٰلِكَ الْيَوْمُ يَوْمَ عُطْلَةٍ، كَانَتْ تُنَظِّفُ حُجْرَةَ أُمِّهَا، فَعَثَرَتْ عَلَى مُفَكِّرَةٍ قَدِيمَةٍ،", "അന്ന് ഒരു അവധി ദിവസമായിരുന്നു. അവൾ ഉമ്മയുടെ മുറി വൃത്തിയാക്കുകയായിരുന്നു; അപ്പോൾ ഒരു പഴയ ഡയറി കണ്ടെത്തി."], ["عَرَفَتْ أَنَّهَا مُفَكِّرَةُ جَدَّتِهَا، فَفَتَحَتْ صَفَحَاتِهَا بِحَذَرٍ، لِأَنَّهَا قَدِيمَةٌ جِدًّا، بَدَأَتْ تَقْرَأُهَا.", "അത് മുത്തശ്ശിയുടെ ഡയറിയാണെന്ന് അവൾ അറിഞ്ഞു. വളരെ പഴയതായതിനാൽ ശ്രദ്ധയോടെ താളുകൾ തുറന്ന് വായിക്കാൻ തുടങ്ങി."], ["مَسَاءَ الْيَوْمِ قَضَيْتُ مَعَ الصَّدِيقَاتِ وَقْتًا طَوِيلًا بِضَفَّةِ النَّهْرِ فِي قَرْيَتِنَا،", "ഇന്ന് വൈകുന്നേരം ഞാൻ കൂട്ടുകാരികളോടൊപ്പം ഗ്രാമത്തിലെ പുഴക്കരയിൽ ഏറെ നേരം ചെലവഴിച്ചു."], ["مَا أَجْمَلَ النَّهْرَ! يَجْرِي بِمَاءٍ أَزْرَقَ صَافٍ. تُزَيِّنُهُ شَمْسُ الْمَسَاءِ،", "പുഴ എത്ര മനോഹരം! തെളിഞ്ഞ നീലവെള്ളവുമായി അത് ഒഴുകുന്നു. സായാഹ്ന സൂര്യൻ അതിനെ അലങ്കരിക്കുന്നു."], ["الْأَوْلَادُ يَلْعَبُونَ بِفَرَحٍ، وَالْكِبَارُ يَتَمَتَّعُونَ بِلَعْبِهِمْ.", "കുട്ടികൾ സന്തോഷത്തോടെ കളിക്കുന്നു; മുതിർന്നവർ അവരുടെ കളി ആസ്വദിക്കുന്നു."], ["تَعُودُ الطُّيُورُ إِلَى أَعْشَاشِهَا، يَحْدُو الرُّعَاةُ الْمَوَاشِيَ إِلَى الْحَظَائِرِ.", "പക്ഷികൾ കൂടുകളിലേക്ക് മടങ്ങുന്നു; ഇടയന്മാർ കന്നുകാലികളെ തൊഴുത്തുകളിലേക്ക് തെളിക്കുന്നു."], ["عُدْنَا مِنْ ضَفَّةِ النَّهْرِ وَوَصَلْنَا إِلَى بُيُوتِنَا قَبْلَ انْتِشَارِ ظَلَامِ اللَّيْلِ.", "ഇരുട്ട് പരക്കുന്നതിനു മുമ്പ് ഞങ്ങൾ പുഴക്കരയിൽ നിന്ന് മടങ്ങി വീടുകളിലെത്തി."], ["أَغْلَقَتِ الْحَفِيدَةُ الْمُفَكِّرَةَ بِأَنَاةٍ، وَنَظَرَتْ إِلَى الْخَارِجِ مِنَ النَّافِذَةِ. اِضْطَرَبَ قَلْبُهَا بِمَا رَأَتْ هُنَاكَ.", "പേരമകൾ സാവധാനം ഡയറി അടച്ച് ജനലിലൂടെ പുറത്തേക്കു നോക്കി. അവിടെ കണ്ട കാഴ്ച അവളുടെ ഹൃദയത്തെ അസ്വസ്ഥമാക്കി."], ["يَا رَبِّ، مَا أَشَدَّ هٰذِهِ التَّغَيُّرَاتِ! شَارِعٌ أَسْوَدُ مَكَانَ النَّهْرِ الصَّافِي،", "റബ്ബേ, എത്ര കടുത്ത മാറ്റങ്ങൾ! തെളിഞ്ഞ പുഴയുടെ സ്ഥാനത്ത് ഒരു കറുത്ത റോഡ്!"], ["تَطَّلِعُ الْمَبَانِي الشَّامِخَةُ إِلَى السَّمَاءِ مَكَانَ الْأَشْجَارِ الْخَضْرَاءِ،", "പച്ചമരങ്ങളുടെ സ്ഥാനത്ത് അംബരചുംബികളായ കെട്ടിടങ്ങൾ ആകാശത്തേക്ക് ഉയർന്നുനിൽക്കുന്നു."], ["لَا أَرَى وُجُوهًا بَاسِمَةً بَلْ أَرَى وُجُوهًا مَسْتُورَةً بِأَقْنِعَةِ الْأَمَانِ،", "പുഞ്ചിരിക്കുന്ന മുഖങ്ങളല്ല, സുരക്ഷാ മാസ്കുകൾ കൊണ്ടു മറച്ച മുഖങ്ങളാണ് ഞാൻ കാണുന്നത്."], ["وَالنَّاسُ يَرْتَدُونَ سُتَرَ الْأَمَانِ كَأَنَّهُمْ رُوَّادٌ فَضَائِيُّونَ.", "ആളുകൾ ബഹിരാകാശ സഞ്ചാരികളെപ്പോലെ സുരക്ഷാ വസ്ത്രങ്ങൾ ധരിച്ചിരിക്കുന്നു."], ["فَجْأَةً اسْتَيْقَظَتْ مِنَ النَّوْمِ، وَنَظَرَتْ حَوْلَهَا مُتَحَيِّرَةً وَقَالَتْ: يَا إِلٰهِي، حُلْمٌ مُخِيفٌ جِدًّا!", "പെട്ടെന്ന് അവൾ ഉറക്കമുണർന്നു, അമ്പരപ്പോടെ ചുറ്റും നോക്കി പറഞ്ഞു: \"എന്റെ ദൈവമേ, എത്ര ഭയാനകമായ സ്വപ്നം!\""]], V=[["عُطْلَة", "അവധി"], ["حُجْرَة", "മുറി"], ["عَثَرَتْ عَلَى", "കണ്ടെത്തി"], ["مُفَكِّرَة", "ഡയറി"], ["جَدَّة", "മുത്തശ്ശി"], ["بِحَذَرٍ", "ശ്രദ്ധയോടെ"], ["قَضَيْتُ", "ചെലവഴിച്ചു"], ["ضَفَّة", "കര"], ["النَّهْر", "പുഴ"], ["يَجْرِي", "ഒഴുകുന്നു"], ["صَافٍ", "തെളിഞ്ഞ"], ["تُزَيِّنُ", "അലങ്കരിക്കുന്നു"], ["بِفَرَح", "സന്തോഷത്തോടെ"], ["الْكِبَار", "മുതിർന്നവർ"], ["يَتَمَتَّعُونَ", "ആസ്വദിക്കുന്നു"], ["أَعْشَاش", "കൂടുകൾ"], ["يَحْدُو", "തെളിക്കുന്നു"], ["الْحَظَائِر", "തൊഴുത്തുകൾ"], ["عُدْنَا", "ഞങ്ങൾ മടങ്ങി"], ["قَبْلَ", "മുമ്പ്"], ["ظَلَام", "ഇരുട്ട്"], ["الْحَفِيدَة", "പേരമകൾ"], ["بِأَنَاةٍ", "സാവധാനം"], ["اِضْطَرَبَ", "അസ്വസ്ഥമായി"], ["مَا أَشَدَّ", "എത്ര കടുത്ത"], ["شَارِع", "റോഡ്"], ["مَكَان", "സ്ഥാനത്ത്"], ["الْمَبَانِي", "കെട്ടിടങ്ങൾ"], ["الشَّامِخَة", "ഉയരമുള്ള"], ["الْخَضْرَاء", "പച്ചയായ"], ["بَاسِمَة", "പുഞ്ചിരിക്കുന്ന"], ["مَسْتُورَة", "മറയ്ക്കപ്പെട്ട"], ["أَقْنِعَة", "മാസ്കുകൾ"], ["يَرْتَدُونَ", "ധരിക്കുന്നു"], ["سُتَر", "സുരക്ഷാ വസ്ത്രങ്ങൾ"], ["رُوَّاد فَضَاء", "ബഹിരാകാശ സഞ്ചാരികൾ"], ["فَجْأَةً", "പെട്ടെന്ന്"], ["مُتَحَيِّرَة", "അമ്പരന്നവളായി"], ["حُلْم", "സ്വപ്നം"]], QZ=[['مَاذَا كَانَتْ تُنَظِّفُ؟','അവൾ എന്താണ് വൃത്തിയാക്കിക്കൊണ്ടിരുന്നത്?','حُجْرَةَ أُمِّهَا','سَاحَةَ الْمَدْرَسَةِ'],
+['عَلَى مَاذَا عَثَرَتْ؟','അവൾ എന്താണ് കണ്ടെത്തിയത്?','مُفَكِّرَةٍ قَدِيمَةٍ','صُورَةٍ جَدِيدَةٍ'],
+['لِمَنْ كَانَتِ الْمُفَكِّرَةُ؟','ആ ഡയറി ആരുടേതായിരുന്നു?','لِجَدَّتِهَا','لِمُعَلِّمَتِهَا'],
+['أَيْنَ قَضَتِ الْجَدَّةُ وَقْتًا طَوِيلًا؟','മുത്തശ്ശി എവിടെയാണ് ഏറെ നേരം ചെലവഴിച്ചത്?','بِضَفَّةِ النَّهْرِ','فِي السُّوقِ'],
+['كَيْفَ كَانَ مَاءُ النَّهْرِ؟','പുഴവെള്ളം എങ്ങനെയായിരുന്നു?','أَزْرَقَ صَافِيًا','أَسْوَدَ مُلَوَّثًا'],
+['إِلَى أَيْنَ تَعُودُ الطُّيُورُ؟','പക്ഷികൾ എങ്ങോട്ട് മടങ്ങുന്നു?','إِلَى أَعْشَاشِهَا','إِلَى الْحَظَائِرِ'],
+['مَاذَا رَأَتْ مَكَانَ النَّهْرِ؟','പുഴയുടെ സ്ഥാനത്ത് അവൾ എന്തു കണ്ടു?','شَارِعًا أَسْوَدَ','حَدِيقَةً جَمِيلَةً'],
+['كَيْفَ كَانَتْ وُجُوهُ النَّاسِ؟','ആളുകളുടെ മുഖം എങ്ങനെയായിരുന്നു?','مَسْتُورَةً بِالْأَقْنِعَةِ','بَاسِمَةً'],
+['مَتَى عَرَفَتْ أَنَّهُ حُلْمٌ؟','സ്വപ്നമായിരുന്നെന്ന് അവൾ എപ്പോഴാണ് അറിഞ്ഞത്?','حِينَ اسْتَيْقَظَتْ','حِينَ أَغْلَقَتِ الْبَابَ']];
+const app=document.getElementById('app'),nav=document.getElementById('nav');
+const h=(t,a={},...k)=>{const e=document.createElement(t);for(const x in a)x.startsWith('on')?e[x]=a[x]:e.setAttribute(x,a[x]);e.append(...k);return e};
+const ar=s=>h('div',{class:'ar',lang:'ar'},s), p=(s,c='')=>h('div',{class:c},s);
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+function say(t,msg){const s=window.speechSynthesis;const v=s&&s.getVoices().find(v=>v.lang.startsWith('ar'));if(!s){msg.textContent='ഈ ഉപകരണത്തിൽ ശബ്ദം ലഭ്യമല്ല.';return}s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=.8;if(v)u.voice=v;else msg.textContent='ശബ്ദം കേൾക്കുന്നില്ലെങ്കിൽ ഈ ഉപകരണത്തിൽ അറബി ശബ്ദം ഇല്ല.';s.speak(u)}
+function cards(){let i=0,back=false,list=V;const face=h('button',{class:'card c',style:'width:100%;min-height:180px'}),count=p('','mut c');const draw=()=>{face.replaceChildren(back?p(list[i][1]):ar(list[i][0]));count.textContent=(i+1)+' / '+list.length};face.onclick=()=>{back=!back;draw()};const go=d=>{i=(i+d+list.length)%list.length;back=false;draw()};app.append(p('കാർഡിൽ തൊട്ടാൽ അർത്ഥം കാണാം.','mut'),face,count,h('div',{class:'row'},h('button',{onclick:()=>go(-1)},'മുമ്പത്തേത്'),h('button',{onclick:()=>go(1)},'അടുത്തത്'),h('button',{onclick:()=>{list=shuf(V);i=0;back=false;draw()}},'ഇടകലർത്തുക')));draw()}
+function match(){const set=shuf(V).slice(0,6),g=h('div',{class:'grid'}),info=p('അറബി വാക്കും അതിന്റെ അർത്ഥവും ജോടിയാക്കൂ.','c');let first=null,done=0,tries=0;shuf(set.flatMap((w,i)=>[[i,0,w[0]],[i,1,w[1]]])).forEach(([i,s,t])=>{const b=h('button',{},s?t:ar(t));b.onclick=()=>{if(b.classList.contains('ok'))return;b.classList.remove('no');if(!first){first={b,i,s};b.style.borderColor='var(--acc)';return}if(first.b===b)return;tries++;first.b.style.borderColor='';if(first.i===i&&first.s!==s){b.classList.add('ok');first.b.classList.add('ok');done++;info.textContent=done===6?'🎉 എല്ലാം ശരി! ശ്രമങ്ങൾ: '+tries:'✔ ശരി'}else{const x=first.b;b.classList.add('no');x.classList.add('no');setTimeout(()=>{b.classList.remove('no');x.classList.remove('no')},700)}first=null};g.append(b)});app.append(info,g,h('div',{class:'row'},h('button',{onclick:()=>show(3)},'പുതിയ വാക്കുകൾ')))}
+function game(qs,redo){let i=0,score=0;const box=h('div');app.append(box);const next=()=>{if(i>=qs.length){box.replaceChildren(h('div',{class:'card c'},p('നിങ്ങളുടെ സ്കോർ: '+score+' / '+qs.length),h('button',{onclick:()=>show(redo)},'വീണ്ടും കളിക്കാം')));return}const [q,sub,right,others]=qs[i];let done=false;const nx=h('button',{onclick:()=>{i++;next()}},'അടുത്തത്');nx.hidden=true;const opts=shuf([right,...others]).map(o=>{const b=h('button',{'data-v':o},ar(o));b.onclick=()=>{if(done)return;done=true;if(o===right){score++;b.classList.add('ok')}else{b.classList.add('no');opts.find(x=>x.dataset.v===right).classList.add('ok')}nx.hidden=false};return b});box.replaceChildren(h('div',{class:'card c'},p((i+1)+' / '+qs.length,'mut'),ar(q),p(sub)),h('div',{class:'grid'},...opts),h('div',{class:'row',style:'margin-top:10px'},nx))};next()}
+const svg=inner=>{const d=p('');d.innerHTML='<svg class="scene" viewBox="0 0 1280 394">'+inner+'</svg>';return d};
+function machine(){const view=p(''),label=p('','c'),r=h('input',{type:'range',min:0,max:100,value:0,id:'tm','aria-label':'കാലം'});
+ const draw=()=>{const k=r.value/100,past=k<.5;view.replaceChildren(svg('<g>'+river(2,.3)+P(330,390,.9,{...GIRL,e:'happy'},0)+'</g><g opacity="'+k+'">'+city(2)+astro(300,390,1.4,0,0)+astro(700,390,1.5,0,1)+P(1000,392,1.7,MAN,0)+mask(1000,392,1.7)+'</g>'));label.replaceChildren(ar(past?'نَهْرٌ صَافٍ وَأَشْجَارٌ خَضْرَاءُ':'شَارِعٌ أَسْوَدُ وَمَبَانٍ شَامِخَةٌ'),p(past?'1969: തെളിഞ്ഞ പുഴ, പച്ചമരങ്ങൾ':'സ്വപ്നം: കറുത്ത റോഡ്, ഉയർന്ന കെട്ടിടങ്ങൾ'))};r.oninput=draw;draw();
+ app.append(p('സ്ലൈഡർ നീക്കി കാലത്തിലൂടെ യാത്ര ചെയ്യൂ.','mut'),view,r,label)}
+function lesson(){S.forEach(([a,m],i)=>{const msg=p('','mut'),ml=p(m);ml.hidden=true;app.append(h('div',{class:'card'},svg(ART[i](2,9)),ar(a),ml,h('div',{class:'row'},h('button',{onclick:()=>say(a,msg)},'🔊 കേൾക്കാം'),h('button',{onclick:()=>ml.hidden=!ml.hidden},'അർത്ഥം')),msg))})}
+const quiz=()=>game(shuf(QZ.map(q=>[q[0],q[1],q[2],[q[3]]])),4);
+function build(){const list=shuf(['يَجْرِي النَّهْرُ بِمَاءٍ أَزْرَقَ صَافٍ','تَعُودُ الطُّيُورُ إِلَى أَعْشَاشِهَا','الْأَوْلَادُ يَلْعَبُونَ بِفَرَحٍ','عَثَرَتِ الْبِنْتُ عَلَى مُفَكِّرَةٍ قَدِيمَةٍ','النَّاسُ يَرْتَدُونَ سُتَرَ الْأَمَانِ']);let i=0;const box=h('div');app.append(box);
+ const next=()=>{if(i>=list.length){box.replaceChildren(p('🎉 എല്ലാ വാക്യങ്ങളും ശരിയാക്കി!','card c'),h('div',{class:'row'},h('button',{onclick:()=>show(5)},'വീണ്ടും')));return}const words=list[i].split(' '),line=h('div',{class:'line'}),pool=h('div',{class:'row',dir:'rtl'}),msg=p('വാക്കുകൾ ക്രമത്തിൽ തൊടൂ.','c');let done=false;
+ let order=shuf(words);if(order.join(' ')===list[i])order.reverse();
+ order.forEach(w=>{const b=h('button',{},ar(w));b.onclick=()=>{if(done)return;(b.parentNode===pool?line:pool).append(b);const got=[...line.children].map(x=>x.textContent);if(got.length<words.length){msg.textContent='വാക്കുകൾ ക്രമത്തിൽ തൊടൂ.'}else if(got.join(' ')===list[i]){done=true;msg.textContent='✔ ശരി!';line.classList.add('ok');setTimeout(()=>{if(box.isConnected){i++;next()}},1100)}else msg.textContent='✘ ക്രമം ശരിയല്ല. വാക്കിൽ തൊട്ട് തിരിച്ചെടുക്കൂ.'};pool.append(b)});
+ box.replaceChildren(p((i+1)+' / '+list.length,'mut c'),line,pool,msg)};next()}
+function write(){const T=[['20 വർഷം മുമ്പ്','قَبْلَ عِشْرِينَ سَنَةً كَانَتْ قَرْيَتُنَا ........ . كَانَ النَّهْرُ ........ ، وَكَانَتِ الْأَشْجَارُ ........ .'],['20 വർഷത്തിനു ശേഷം','قُمْتُ مِنَ النَّوْمِ قُبَيْلَ الصُّبْحِ، الْيَوْمُ يَوْمٌ مَطِيرٌ، السَّمَاءُ سَوْدَاءُ بِالْغُيُومِ ........ .'],['എന്റെ ഡയറി','مَسَاءَ الْيَوْمِ قَضَيْتُ وَقْتًا ........ . مَا أَجْمَلَ ........ !']];
+ const sel=h('select',{id:'kind','aria-label':'വിഷയം'},...T.map((t,i)=>h('option',{value:i},t[0]))),ta=h('textarea',{id:'body',rows:6,dir:'rtl',class:'ar','aria-label':'എഴുതുക'}),msg=p('','mut c');
+ const load=()=>{let v=null;try{v=localStorage.getItem('kimama-'+sel.value)}catch(e){}ta.value=v||T[sel.value][1]};sel.onchange=load;ta.oninput=()=>{try{localStorage.setItem('kimama-'+sel.value,ta.value)}catch(e){}};load();
+ const fail=()=>{ta.select();msg.textContent='എഴുത്ത് select ചെയ്തു; ഇനി copy ചെയ്യൂ.'};
+ app.append(p('ഒഴിഞ്ഞ ഭാഗങ്ങൾ പൂരിപ്പിച്ച് സ്വന്തം വാക്കുകളിൽ തുടർന്നെഴുതൂ.'),sel,h('div',{style:'height:8px'}),ta,h('div',{class:'row'},h('button',{onclick:()=>say(ta.value.replace(/\./g,''),msg)},'🔊 കേൾക്കാം'),h('button',{onclick:()=>navigator.clipboard?navigator.clipboard.writeText(ta.value).then(()=>msg.textContent='Copy ചെയ്തു.',fail):fail()},'Copy')),msg)}
+const TABS=[['⏳ കാലയന്ത്രം',machine],['📖 പാഠം',lesson],['🃏 കാർഡ്',cards],['🧩 ജോടി',match],['❓ ക്വിസ്',quiz],['🔤 വാക്യം',build],['✍️ എഴുതാം',write]];
+function show(n){window.speechSynthesis&&speechSynthesis.cancel();app.replaceChildren();[...nav.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n));TABS[n][1]()}
+TABS.forEach((t,i)=>nav.append(h('button',{onclick:()=>show(i)},t[0])));show(0);
+</script>
+
+</body></html>
